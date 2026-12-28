@@ -1,4 +1,4 @@
-name: Kafka chaos smoke test
+name: Kafka chaos benchmark
 on:
   push:
     branches: [benchmark/kafka-chaos]
@@ -15,7 +15,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s benchmark
-      - run: sh benchmark/run.sh --seconds 6 --rate 10
+      - run: sh benchmark/run.sh --seconds 6 --rate 10 --repeat 5
+      - run: python3 benchmark/verify.py benchmark/results/*/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
