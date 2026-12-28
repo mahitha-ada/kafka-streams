@@ -1,5 +1,7 @@
 # Micronaut + Kafka Streams Demo
 
+[Cite this work](#citation) · [Report a reproduction](https://github.com/mahitha-ada/kafka-streams/issues/new?template=reproduction.yml) · [Related projects](#related-projects)
+
 A working example of real-time stream processing using Micronaut and Kafka Streams. This project demonstrates how to build a word counting application that processes text messages in real-time.
 
 ## Kafka Chaos Engineering Benchmark
@@ -18,6 +20,8 @@ In [five paired trials](https://github.com/mahitha-ada/kafka-streams/actions/run
 | Committed output p95 (ms) | 2,122.69 | 7,756.12 |
 | Acknowledged inputs still pending out of 60 | 16 | 60 |
 | Time to drain after sending stopped (ms) | 1,545.65 | 2,056.27 |
+
+![Median p95 latency in milliseconds. Producer acknowledgments were 10.19 vs 10.15, committed outputs 2122.69 vs 7756.12.](benchmark/latency.svg)
 
 [See individual trials and reproduction steps](benchmark/README.md#five-paired-trials).
 
@@ -191,3 +195,15 @@ Feel free to use this as a starting point for your own projects.
 ## Author
 
 Built by Mahitha Adapa
+
+## Citation
+
+For the failure-masking research, cite Mahitha Adapa and Naveen Reddy Singi Reddy (2025), [Quantifying Chaos Engineering Effectiveness in Event-Driven Microservices](https://doi.org/10.63278/jicrcr.vi.3334), *Journal of International Crisis and Risk Communication Research*, 8(S10), 142–155. GitHub’s citation button points to the paper. The five-pair benchmark is a later software experiment.
+
+[Software v1.0.0](https://github.com/mahitha-ada/kafka-streams/releases/tag/v1.0.0) by Mahitha Adapa. Use the software entry in [citation.bib](citation.bib) and record the exact revision used. [Citation File Format metadata](CITATION.cff).
+
+## Related projects
+
+- [Docker multi-stage builds for Go, Node.js, Python and Java](https://github.com/mahitha-ada/docker-multistage-builds)
+- [Docker development workflow with Node.js, PostgreSQL and Redis](https://github.com/mahitha-ada/docker-dev-workflow)
+- [Docker performance comparison with Node.js and Apache JMeter](https://github.com/mahitha-ada/docker-performance-optimization)

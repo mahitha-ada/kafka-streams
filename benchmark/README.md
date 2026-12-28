@@ -52,6 +52,8 @@ The tests use the Python standard library on POSIX. A child process connected th
 
 ## Results
 
+![Control and paused latency with separate scales for acknowledgments and committed output](latency.svg)
+
 ### Five paired trials
 
 In [five paired trials](https://github.com/mahitha-ada/kafka-streams/actions/runs/52406733411), Kafka acknowledged all 600 inputs. During the pause, 300 of 300 inputs were still awaiting output at the end of the send window, compared with 78 of 300 in the control. All 600 expected outputs eventually arrived. Median trial p95 output latency was **3.65× as high** during the pause.
@@ -84,3 +86,5 @@ python3 benchmark/verify.py "benchmark/results/$RUN_ID/report.json"
 ```
 
 The workflow uploads the event report as the kafka-chaos artifact. [Trial summaries](results-five-pairs.json) are retained in the repository. Each p95 is computed within a trial using nearest rank. The comparison divides the two medians of trial p95s. These observations illustrate how acknowledgments can obscure a stalled processor in this configuration. They do not establish a general performance ratio for other deployments.
+
+[Paper and software citations](../README.md#citation) · [Report a reproduction](https://github.com/mahitha-ada/kafka-streams/issues/new?template=reproduction.yml)

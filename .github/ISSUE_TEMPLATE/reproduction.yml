@@ -1,0 +1,43 @@
+name: Reproduction report
+description: Share a run, including unexpected results or a failed reproduction.
+title: '[Reproduction] '
+body:
+- type: markdown
+  attributes:
+    value: Use synthetic data. Remove secrets, private logs and identifying details.
+- type: input
+  id: revision
+  attributes:
+    label: Revision
+    description: Tag or commit SHA
+  validations:
+    required: true
+- type: input
+  id: platform
+  attributes:
+    label: Environment
+    description: OS, CPU architecture, Docker and Compose versions, CPU and memory limits
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps
+    description: Commands and changes from the documented setup
+  validations:
+    required: true
+- type: textarea
+  id: results
+  attributes:
+    label: Observations
+    description: Send rate, pause duration, trial order, acknowledgment and output p95, pending keys and drain time.
+      For a failed run, describe where it stopped.
+  validations:
+    required: true
+- type: input
+  id: link
+  attributes:
+    label: Public evidence
+    description: Optional link to your code, notes or results
+  validations:
+    required: false

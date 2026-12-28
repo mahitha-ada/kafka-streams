@@ -1,0 +1,30 @@
+name: Publish software citation release
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - .github/workflows/citation-release.yml
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'mahitha-ada/kafka-streams' && github.event.head_commit.message == 'Publish v1.0.0 with citations and reproduction guides'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+    - name: Publish v1.0.0 at this exact commit
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+        NOTES: |-
+          Compare Kafka producer acknowledgments with committed word counts during controlled JVM pauses. Includes a Python driver and five paired trials.
+
+          [Reproduction guide](https://github.com/mahitha-ada/kafka-streams/blob/v1.0.0/benchmark/README.md) · [BibTeX](https://github.com/mahitha-ada/kafka-streams/blob/v1.0.0/citation.bib) · [Citation metadata](https://github.com/mahitha-ada/kafka-streams/blob/v1.0.0/CITATION.cff)
+
+          [Research paper](https://doi.org/10.63278/jicrcr.vi.3334) · [Five paired trials](https://github.com/mahitha-ada/kafka-streams/blob/v1.0.0/benchmark/results-five-pairs.json)
+
+          [Developing Real-Time Event Processing With Micronaut and Kafka Streams: A Step-by-Step Guide](https://devops.com/developing-real-time-event-processing-with-micronaut-and-kafka-streams-a-step-by-step-guide/)
+      run: |
+        set -eu
+        gh release create v1.0.0 --target "$GITHUB_SHA" --title "v1.0.0" --notes "$NOTES"

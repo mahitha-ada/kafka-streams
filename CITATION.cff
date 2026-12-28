@@ -1,19 +1,44 @@
 cff-version: 1.2.0
-message: "Cite the software version you used. Cite the related paper separately if you build on its research."
-title: "Micronaut Kafka Streams demo and chaos engineering benchmark"
+message: Cite the paper for its research and use citation.bib for the software version.
 type: software
+title: Micronaut Kafka Streams demo and chaos engineering benchmark
 authors:
+- family-names: Adapa
+  given-names: Mahitha
+repository-code: https://github.com/mahitha-ada/kafka-streams
+abstract: Compare Kafka producer acknowledgments with committed word counts during controlled JVM pauses. Includes
+  a Python driver and five paired trials.
+keywords:
+- kafka
+- kafka-streams
+- chaos-engineering
+- micronaut
+- java
+- python
+- event-driven
+- docker-compose
+preferred-citation:
+  type: article
+  title: Quantifying Chaos Engineering Effectiveness in Event-Driven Microservices
+  authors:
   - family-names: Adapa
     given-names: Mahitha
-repository-code: "https://github.com/mahitha-ada/kafka-streams"
+  - family-names: Singi Reddy
+    given-names: Naveen Reddy
+  journal: Journal of International Crisis and Risk Communication Research
+  year: 2025
+  volume: 8
+  issue: S10
+  start: 142
+  end: 155
+  doi: 10.63278/jicrcr.vi.3334
 references:
-  - type: article
-    title: "Quantifying Chaos Engineering Effectiveness in Event-Driven Microservices"
-    authors:
-      - family-names: Adapa
-        given-names: Mahitha
-      - family-names: Singi Reddy
-        given-names: Naveen Reddy
-    journal: "Journal of International Crisis and Risk Communication Research"
-    year: 2025
-    doi: "10.63278/jicrcr.vi.3334"
+- type: blog
+  authors:
+  - family-names: Adapa
+    given-names: Mahitha
+  title: 'Developing Real-Time Event Processing With Micronaut and Kafka Streams: A Step-by-Step Guide'
+  url: https://devops.com/developing-real-time-event-processing-with-micronaut-and-kafka-streams-a-step-by-step-guide/
+  year: 2026
+version: 1.0.0
+date-released: '2026-12-28'
