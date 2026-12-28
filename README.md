@@ -2,6 +2,12 @@
 
 A working example of real-time stream processing using Micronaut and Kafka Streams. This project demonstrates how to build a word counting application that processes text messages in real-time.
 
+## Kafka Chaos Engineering Benchmark
+
+[Run the isolated benchmark](benchmark/README.md) with `sh benchmark/run.sh`. Compare acknowledgments, delayed word counts and catch-up time during a processor pause. The benchmark starts its own disposable environment.
+
+[Read the research paper](https://doi.org/10.63278/jicrcr.vi.3334) · [Follow the DevOps.com tutorial](https://devops.com/developing-real-time-event-processing-with-micronaut-and-kafka-streams-a-step-by-step-guide/)
+
 ## What's This About?
 
 This demo shows how to combine Micronaut (a lightweight Java framework) with Kafka Streams to build applications that can process data in real-time. Instead of using heavy frameworks or complex distributed systems, everything runs as a single application.

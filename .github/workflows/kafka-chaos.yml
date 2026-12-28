@@ -1,0 +1,23 @@
+name: Kafka chaos smoke test
+on:
+  push:
+    branches: [benchmark/kafka-chaos]
+    paths: ['benchmark/**', '.github/workflows/kafka-chaos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s benchmark
+      - run: sh benchmark/run.sh --seconds 6 --rate 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kafka-chaos
+          path: benchmark/results/

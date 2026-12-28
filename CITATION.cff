@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the software version you used. Cite the related paper separately if you build on its research."
+title: "Micronaut Kafka Streams demo and chaos engineering benchmark"
+type: software
+authors:
+  - family-names: Adapa
+    given-names: Mahitha
+repository-code: "https://github.com/mahitha-ada/kafka-streams"
+references:
+  - type: article
+    title: "Quantifying Chaos Engineering Effectiveness in Event-Driven Microservices"
+    authors:
+      - family-names: Adapa
+        given-names: Mahitha
+      - family-names: Singi Reddy
+        given-names: Naveen Reddy
+    journal: "Journal of International Crisis and Risk Communication Research"
+    year: 2025
+    doi: "10.63278/jicrcr.vi.3334"
