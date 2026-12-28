@@ -12,7 +12,7 @@ sh benchmark/run.sh
 sh benchmark/run.sh --repeat 5 --seconds 15 --rate 25 --late 3
 ```
 
-The runner prints trial summaries to stderr and saves raw events and settings in `benchmark/results/<run>/report.json`. A nonzero exit means the build or experiment failed or a trial was invalid. Check stderr before interpreting results. The GitHub Actions workflow runs a short experiment on pushes affecting benchmark files on the branch `benchmark/kafka-chaos`. It also supports manual runs once on the default branch.
+The runner prints trial summaries to stderr and saves raw events and settings in `benchmark/results/<run>/report.json`. A nonzero exit means the build or experiment failed or a trial was invalid. Check stderr before interpreting results. The GitHub Actions workflow runs five pairs and checks the event timestamps on pushes affecting benchmark files on the branch `benchmark/kafka-chaos`. It also supports manual runs once on the default branch.
 
 ## Protocol
 
@@ -36,7 +36,7 @@ The runner prints trial summaries to stderr and saves raw events and settings in
 
 Compare the pending count and output p95 against the matched control. If acknowledgment latency stays similar while pending counts and output latency rise, that supports the buffering hypothesis for this workload. A slow control may indicate batching, transaction commit delays or host contention. Report every pair and exclude invalid trials from latency comparisons, documenting why. A missing result by the deadline does not prove permanent loss.
 
-Times are monotonic relative to each window. Delivery callbacks include polling overhead. The deadline defaults to 3 seconds. Allowed ranges are 1–200 events/s, 2–30 seconds, 1–10 pairs and 1–60 seconds for the deadline. The smoke test checks delivery, without imposing a required effect size.
+Times are monotonic relative to each window. Delivery callbacks include polling overhead. The deadline defaults to 3 seconds. Allowed ranges are 1–200 events/s, 2–30 seconds, 1–10 pairs and 1–60 seconds for the deadline. The workflow checks delivery, without imposing a required effect size.
 
 ## Research context
 
@@ -48,19 +48,39 @@ This is a focused extension of the failure-masking question in [Adapa and Singi 
 python3 -m unittest discover -s benchmark -v
 ```
 
-The tests use the Python standard library on POSIX. A child process connected through pipes verifies pause and recovery independently of Kafka. Only the Docker command runs the actual demo. No benchmark numbers are bundled.
+The tests use the Python standard library on POSIX. A child process connected through pipes verifies pause and recovery independently of Kafka. Only the Docker command runs the actual demo.
 
-## Example from a live run
+## Results
 
-[GitHub Actions run 52405975725](https://github.com/mahitha-ada/kafka-streams/actions/runs/52405975725) used revision `11324f4` with a six-second window and ten messages per second on an Ubuntu hosted runner.
+### Five paired trials
 
-| Observation | Control | JVM paused |
+In [five paired trials](https://github.com/mahitha-ada/kafka-streams/actions/runs/52406733411), Kafka acknowledged all 600 inputs. During the pause, 300 of 300 inputs were still awaiting output at the end of the send window, compared with 78 of 300 in the control. All 600 expected outputs eventually arrived. Median trial p95 output latency was **3.65× as high** during the pause.
+
+| Median across five trials | Control | Processor paused |
 | --- | ---: | ---: |
-| Acknowledgments | 60/60 | 60/60 |
-| Acknowledged inputs awaiting output at window end | 14 | 60 |
-| Producer acknowledgment p95 | 10.72 ms | 10.14 ms |
-| Committed output p95 | 2,134.40 ms | 7,776.99 ms |
-| Time to drain after window | 1,764.56 ms | 2,076.91 ms |
-| Final unique outputs | 60 | 60 |
+| Producer acknowledgment p95 (ms) | 10.19 | 10.15 |
+| Committed output p95 (ms) | 2,122.69 | 7,756.12 |
+| Acknowledged inputs still pending out of 60 | 16 | 60 |
+| Time to drain after sending stopped (ms) | 1,545.65 | 2,056.27 |
 
-The producer saw similar acknowledgment times while the paused processor left every input awaiting output at the boundary. Both conditions ultimately produced all expected counts. This single pair illustrates the metric distinction. Repeat the experiment to estimate variability before drawing performance conclusions.
+Each pair below shows **control / paused**. All times are milliseconds. Pending counts are measured at the end of the six-second send window.
+
+| Pair | First condition | Ack p95 | Output p95 | Pending | Drain |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Control | 10.88 / 10.15 | 2,134.09 / 7,809.52 | 14 / 60 | 1,755.11 / 2,109.86 |
+| 2 | Paused | 10.19 / 10.15 | 2,123.66 / 7,770.96 | 16 / 60 | 1,547.57 / 2,068.57 |
+| 3 | Control | 10.17 / 10.15 | 2,122.69 / 7,756.12 | 16 / 60 | 1,540.30 / 2,056.27 |
+| 4 | Paused | 10.20 / 10.15 | 2,120.20 / 7,739.66 | 16 / 60 | 1,545.65 / 2,039.68 |
+| 5 | Control | 10.18 / 10.16 | 2,120.66 / 7,737.92 | 16 / 60 | 1,541.93 / 2,037.72 |
+
+#### Reproduce this comparison
+
+[Revision fa86d54](https://github.com/mahitha-ada/kafka-streams/commit/fa86d54f02933bfffa0b6939428be69ad2b64659) ran on one GitHub-hosted Ubuntu runner. The ten trials shared a warmed broker and JVM, with a different key for every message. The initial single-pair smoke test is excluded.
+
+```sh
+sh benchmark/run.sh --seconds 6 --rate 10 --repeat 5
+# Set RUN_ID to the directory name printed under benchmark/results
+python3 benchmark/verify.py "benchmark/results/$RUN_ID/report.json"
+```
+
+The workflow uploads the event report as the kafka-chaos artifact. [Trial summaries](results-five-pairs.json) are retained in the repository. Each p95 is computed within a trial using nearest rank. The comparison divides the two medians of trial p95s. These observations illustrate how acknowledgments can obscure a stalled processor in this configuration. They do not establish a general performance ratio for other deployments.

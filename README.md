@@ -8,6 +8,19 @@ A working example of real-time stream processing using Micronaut and Kafka Strea
 
 [Read the research paper](https://doi.org/10.63278/jicrcr.vi.3334) · [Follow the DevOps.com tutorial](https://devops.com/developing-real-time-event-processing-with-micronaut-and-kafka-streams-a-step-by-step-guide/)
 
+### Five paired trials
+
+In [five paired trials](https://github.com/mahitha-ada/kafka-streams/actions/runs/52406733411), Kafka acknowledged all 600 inputs. During the pause, 300 of 300 inputs were still awaiting output at the end of the send window, compared with 78 of 300 in the control. All 600 expected outputs eventually arrived. Median trial p95 output latency was **3.65× as high** during the pause.
+
+| Median across five trials | Control | Processor paused |
+| --- | ---: | ---: |
+| Producer acknowledgment p95 (ms) | 10.19 | 10.15 |
+| Committed output p95 (ms) | 2,122.69 | 7,756.12 |
+| Acknowledged inputs still pending out of 60 | 16 | 60 |
+| Time to drain after sending stopped (ms) | 1,545.65 | 2,056.27 |
+
+[See individual trials and reproduction steps](benchmark/README.md#five-paired-trials).
+
 ## What's This About?
 
 This demo shows how to combine Micronaut (a lightweight Java framework) with Kafka Streams to build applications that can process data in real-time. Instead of using heavy frameworks or complex distributed systems, everything runs as a single application.
